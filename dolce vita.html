@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="La Dolce Vita - Restaurant italien authentique à Dakar. Pizzas, pâtes et desserts italiens. Réservation et commande à emporter. Route de l'Aéroport, Dakar.">
+<meta name="keywords" content="restaurant italien Dakar, pizza Dakar, pâtes italiennes Dakar, La Dolce Vita, restaurant Route Aéroport Dakar">
+<title>La Dolce Vita — Restaurant Italien à Dakar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rosso: #8B1A1A;
+    --rosso-deep: #5C0E0E;
+    --rosso-light: #C0392B;
+    --verde: #1A4A2E;
+    --verde-light: #2D6A4F;
+    --crema: #F5EDD6;
+    --crema-dark: #E8D9B5;
+    --bianco: #FAF7F0;
+    --oro: #C9A84C;
+    --oro-light: #E6C97A;
+    --nero: #1A1008;
+    --text-dark: #2C1810;
+    --text-mid: #5C3D2E;
+    --shadow-warm: rgba(139,26,26,0.18);
+  }
+ 
+  * { margin:0; padding:0; box-sizing:border-box; }
+ 
+  html { scroll-behavior: smooth; }
+ 
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--bianco);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+ 
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--crema); }
+  ::-webkit-scrollbar-thumb { background: var(--rosso); border-radius: 3px; }
+ 
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:1000;
+    padding: 18px 5%;
+    display:flex; justify-content:space-between; align-items:center;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(26,8,0,0.96);
+    backdrop-filter: blur(12px);
+    padding: 12px 5%;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight:700;
+    color: var(--crema);
+    letter-spacing: 1px;
+    display:flex; flex-direction:column; line-height:1;
+  }
+  .nav-logo span {
+    font-size: 0.55rem; font-family:'Montserrat',sans-serif;
+    font-weight:300; letter-spacing:5px; text-transform:uppercase;
+    color: var(--oro);
+  }
+  .nav-links { display:flex; gap:36px; list-style:none; }
+  .nav-links a {
+    color: rgba(245,237,214,0.85); text-decoration:none;
+    font-size:0.78rem; letter-spacing:2px; text-transform:uppercase;
+    font-weight:500; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--oro); }
+  .nav-cta {
+    background: var(--rosso); color: var(--crema)!important;
+    padding: 10px 22px; border-radius: 2px;
+    letter-spacing: 2px!important;
+    transition: background 0.3s!important;
+  }
+  .nav-cta:hover { background: var(--rosso-light)!important; color: #fff!important; }
+  .hamburger {
+    display:none; flex-direction:column; gap:5px; cursor:pointer;
+    background:none; border:none; padding:4px;
+  }
+  .hamburger span {
+    display:block; width:24px; height:2px;
+    background: var(--crema); transition:all 0.3s;
+  }
+  .mobile-menu {
+    display:none; position:fixed; top:0; left:0; right:0; bottom:0;
+    background: var(--nero); z-index:999; flex-direction:column;
+    justify-content:center; align-items:center; gap:36px;
+  }
+  .mobile-menu.open { display:flex; }
+  .mobile-menu a {
+    color: var(--crema); text-decoration:none; font-family:'Playfair Display',serif;
+    font-size:2rem; font-style:italic; transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--oro); }
+  .close-menu {
+    position:absolute; top:24px; right:24px;
+    background:none; border:none; color:var(--crema);
+    font-size:2rem; cursor:pointer;
+  }
+ 
+  /* ─── HERO ─── */
+  #hero {
+    height: 100vh; position:relative; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .hero-bg {
+    position:absolute; inset:0;
+    background:
+      linear-gradient(160deg, rgba(92,14,14,0.75) 0%, rgba(26,8,0,0.88) 60%, rgba(26,74,46,0.5) 100%),
+      url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1600&q=80') center/cover no-repeat;
+    transform: scale(1.05);
+    animation: heroZoom 12s ease-in-out infinite alternate;
+  }
+  @keyframes heroZoom {
+    from { transform: scale(1.05); }
+    to   { transform: scale(1.12); }
+  }
+  /* Italian flag strip */
+  .flag-strip {
+    position:absolute; top:0; left:0; right:0; height:4px;
+    background: linear-gradient(90deg, var(--verde) 33.3%, #fff 33.3% 66.6%, var(--rosso) 66.6%);
+  }
+  .hero-content {
+    position:relative; z-index:2; text-align:center; padding:0 24px;
+    animation: fadeUp 1.2s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(40px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .hero-eyebrow {
+    font-family:'Montserrat',sans-serif; font-size:0.72rem;
+    letter-spacing:6px; text-transform:uppercase;
+    color: var(--oro); margin-bottom:20px;
+    animation: fadeUp 1.2s 0.2s ease both;
+  }
+  .hero-title {
+    font-family:'Playfair Display', serif;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight:900; color: var(--crema);
+    line-height:0.9; margin-bottom:10px;
+    animation: fadeUp 1.2s 0.3s ease both;
+  }
+  .hero-title em {
+    font-style:italic; color:var(--oro-light);
+    display:block;
+  }
+  .hero-subtitle {
+    font-family:'Cormorant Garamond',serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    font-style:italic; color:rgba(245,237,214,0.88);
+    margin: 18px 0 42px;
+    animation: fadeUp 1.2s 0.5s ease both;
+  }
+  .hero-subtitle .flag { font-size:1.2em; }
+  .hero-btns {
+    display:flex; gap:16px; justify-content:center; flex-wrap:wrap;
+    animation: fadeUp 1.2s 0.7s ease both;
+  }
+  .btn-primary {
+    background: var(--rosso); color: var(--crema);
+    padding: 16px 38px; text-decoration:none;
+    font-size:0.78rem; letter-spacing:3px; text-transform:uppercase;
+    font-weight:600; transition: all 0.3s;
+    border: 2px solid var(--rosso); clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .btn-primary:hover {
+    background: transparent; color: var(--crema);
+    border-color: var(--oro); color: var(--oro);
+  }
+  .btn-secondary {
+    background: transparent; color: var(--crema);
+    padding: 16px 38px; text-decoration:none;
+    font-size:0.78rem; letter-spacing:3px; text-transform:uppercase;
+    font-weight:600; transition: all 0.3s;
+    border: 2px solid rgba(245,237,214,0.5);
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .btn-secondary:hover {
+    border-color: var(--oro); color: var(--oro);
+  }
+  .hero-rating {
+    position:absolute; bottom:48px; left:50%; transform:translateX(-50%);
+    display:flex; align-items:center; gap:12px;
+    color: var(--crema); font-size:0.8rem; letter-spacing:1px;
+    animation: fadeUp 1.2s 1s ease both;
+  }
+  .stars-gold { color: var(--oro); font-size:1.1rem; letter-spacing:2px; }
+  .hero-scroll {
+    position:absolute; bottom:20px; left:50%; transform:translateX(-50%);
+    width:24px; height:40px; border:2px solid rgba(245,237,214,0.4);
+    border-radius:12px; animation: fadeUp 1.2s 1.2s ease both;
+  }
+  .hero-scroll::after {
+    content:''; position:absolute; top:6px; left:50%; transform:translateX(-50%);
+    width:4px; height:8px; background: var(--oro-light); border-radius:2px;
+    animation: scrollDot 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollDot {
+    0%,100% { opacity:1; top:6px; }
+    50% { opacity:0.3; top:18px; }
+  }
+ 
+  /* ─── SECTION BASES ─── */
+  section { padding: 100px 0; }
+  .container { max-width:1200px; margin:0 auto; padding:0 5%; }
+  .section-label {
+    font-size:0.68rem; letter-spacing:5px; text-transform:uppercase;
+    color: var(--oro); font-weight:600; margin-bottom:14px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .section-label::before, .section-label::after {
+    content:''; flex:1; height:1px; background: linear-gradient(90deg, transparent, var(--oro));
+    max-width:40px;
+  }
+  .section-label::after { background: linear-gradient(270deg, transparent, var(--oro)); }
+  .section-title {
+    font-family:'Playfair Display',serif;
+    font-size: clamp(2.2rem,5vw,3.8rem); font-weight:700;
+    line-height:1.05; margin-bottom:20px;
+  }
+  .ornament {
+    text-align:center; color: var(--oro); font-size:1.8rem;
+    letter-spacing:8px; margin:20px 0;
+    opacity:0.6;
+  }
+ 
+  /* ─── ABOUT ─── */
+  #about { background: var(--crema); position:relative; overflow:hidden; }
+  #about::before {
+    content:''; position:absolute; top:-100px; right:-200px;
+    width:600px; height:600px; border-radius:50%;
+    background: radial-gradient(circle, rgba(139,26,26,0.06) 0%, transparent 70%);
+  }
+  .about-grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;
+  }
+  .about-img-wrap {
+    position:relative;
+  }
+  .about-img-main {
+    width:100%; aspect-ratio:4/5; object-fit:cover;
+    border-radius:2px;
+    box-shadow: 20px 20px 0 var(--crema-dark), 22px 22px 0 var(--rosso);
+  }
+  .about-img-badge {
+    position:absolute; bottom:-24px; right:-24px;
+    width:130px; height:130px; border-radius:50%;
+    background: var(--rosso); display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    color:var(--crema); text-align:center;
+    box-shadow: 0 8px 30px var(--shadow-warm);
+  }
+  .about-img-badge strong {
+    font-family:'Playfair Display',serif; font-size:2.2rem;
+    line-height:1; color:var(--oro);
+  }
+  .about-img-badge span { font-size:0.62rem; letter-spacing:2px; text-transform:uppercase; }
+  .about-text .section-label { justify-content:flex-start; }
+  .about-text .section-label::before { display:none; }
+  .about-text .section-title { color:var(--text-dark); }
+  .about-text p {
+    font-family:'Cormorant Garamond',serif; font-size:1.15rem;
+    line-height:1.9; color:var(--text-mid); margin-bottom:20px;
+  }
+  .about-pillars {
+    display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:32px;
+  }
+  .pillar {
+    background: white; padding:20px;
+    border-left:3px solid var(--rosso);
+    border-radius:0 4px 4px 0;
+  }
+  .pillar-icon { font-size:1.6rem; margin-bottom:8px; }
+  .pillar h4 {
+    font-family:'Playfair Display',serif; font-size:0.95rem;
+    font-weight:700; color:var(--text-dark); margin-bottom:4px;
+  }
+  .pillar p { font-size:0.78rem; color:var(--text-mid); line-height:1.5; margin:0; font-family:'Montserrat',sans-serif; }
+ 
+  /* ─── WHY US ─── */
+  #why { background: var(--nero); position:relative; overflow:hidden; }
+  #why::before {
+    content:''; position:absolute; inset:0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .why-header { text-align:center; margin-bottom:60px; position:relative; }
+  .why-header .section-label { justify-content:center; color:var(--oro-light); }
+  .why-header .section-title { color:var(--crema); }
+  .why-grid {
+    display:grid; grid-template-columns:repeat(4,1fr); gap:24px;
+    position:relative;
+  }
+  .why-card {
+    background: rgba(255,255,255,0.04); border:1px solid rgba(201,168,76,0.2);
+    padding:40px 28px; text-align:center;
+    transition: all 0.4s;
+    position:relative; overflow:hidden;
+  }
+  .why-card::before {
+    content:''; position:absolute; bottom:0; left:0; right:0; height:3px;
+    background: linear-gradient(90deg, var(--rosso), var(--oro));
+    transform: scaleX(0); transition: transform 0.4s;
+  }
+  .why-card:hover { background: rgba(255,255,255,0.08); transform:translateY(-6px); }
+  .why-card:hover::before { transform:scaleX(1); }
+  .why-icon { font-size:2.8rem; margin-bottom:16px; display:block; }
+  .why-card h3 {
+    font-family:'Playfair Display',serif; font-size:1.4rem;
+    color:var(--oro); margin-bottom:10px;
+  }
+  .why-card p { font-size:0.82rem; color:rgba(245,237,214,0.7); line-height:1.7; }
+ 
+  /* ─── MENU ─── */
+  #menu { background: var(--bianco); }
+  .menu-header { text-align:center; margin-bottom:50px; }
+  .menu-tabs {
+    display:flex; justify-content:center; gap:0; margin-bottom:48px;
+    border:1px solid var(--crema-dark); display:inline-flex;
+    border-radius:2px; overflow:hidden;
+    width:100%; max-width:520px; margin-left:auto; margin-right:auto;
+  }
+  .tab-btn {
+    flex:1; padding:14px 24px;
+    background:transparent; border:none; cursor:pointer;
+    font-family:'Montserrat',sans-serif; font-size:0.72rem;
+    letter-spacing:3px; text-transform:uppercase; font-weight:600;
+    color:var(--text-mid); transition:all 0.3s;
+  }
+  .tab-btn.active { background:var(--rosso); color:var(--crema); }
+  .tab-btn:hover:not(.active) { background:var(--crema); }
+  .menu-grid {
+    display:grid; grid-template-columns:repeat(3,1fr); gap:28px;
+  }
+  .menu-panel { display:none; }
+  .menu-panel.active { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+  .dish-card {
+    background:white; border-radius:4px; overflow:hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    transition: all 0.35s;
+    border:1px solid var(--crema-dark);
+  }
+  .dish-card:hover { transform:translateY(-8px); box-shadow:0 16px 40px var(--shadow-warm); }
+  .dish-img {
+    width:100%; aspect-ratio:16/10; object-fit:cover;
+    transition:transform 0.5s;
+  }
+  .dish-card:hover .dish-img { transform:scale(1.07); }
+  .dish-img-wrap { overflow:hidden; }
+  .dish-body { padding:20px; }
+  .dish-name {
+    font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700;
+    color:var(--text-dark); margin-bottom:6px;
+  }
+  .dish-desc { font-size:0.78rem; color:var(--text-mid); line-height:1.6; margin-bottom:14px; }
+  .dish-footer { display:flex; justify-content:space-between; align-items:center; }
+  .dish-price {
+    font-family:'Playfair Display',serif; font-size:1.1rem;
+    color:var(--rosso); font-weight:700;
+  }
+  .btn-order {
+    background:var(--verde); color:white; text-decoration:none;
+    padding:8px 16px; font-size:0.68rem; letter-spacing:2px;
+    text-transform:uppercase; font-weight:600; border:none; cursor:pointer;
+    border-radius:2px; transition: background 0.3s;
+  }
+  .btn-order:hover { background:var(--rosso); }
+ 
+  /* ─── REVIEWS ─── */
+  #reviews {
+    background: linear-gradient(135deg, var(--rosso-deep) 0%, var(--rosso) 50%, var(--verde) 100%);
+    position:relative; overflow:hidden;
+  }
+  #reviews::before {
+    content:'"'; position:absolute; top:-40px; left:5%;
+    font-family:'Playfair Display',serif; font-size:28rem;
+    color:rgba(255,255,255,0.04); line-height:1; font-style:italic;
+  }
+  .reviews-header { text-align:center; margin-bottom:60px; }
+  .reviews-header .section-label { color:rgba(245,237,214,0.8); justify-content:center; }
+  .reviews-header .section-title { color:var(--crema); }
+  .reviews-avg {
+    display:flex; align-items:center; justify-content:center; gap:16px;
+    margin-bottom:16px;
+  }
+  .avg-score {
+    font-family:'Playfair Display',serif; font-size:4rem;
+    font-weight:900; color:var(--oro); line-height:1;
+  }
+  .avg-info { text-align:left; }
+  .avg-stars { color:var(--oro); font-size:1.4rem; }
+  .avg-count { font-size:0.8rem; color:rgba(245,237,214,0.7); margin-top:4px; }
+  .reviews-grid {
+    display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+  }
+  .review-card {
+    background:rgba(255,255,255,0.1); backdrop-filter:blur(10px);
+    padding:32px; border:1px solid rgba(255,255,255,0.15);
+    border-radius:2px; transition:all 0.3s;
+  }
+  .review-card:hover { background:rgba(255,255,255,0.16); transform:translateY(-4px); }
+  .review-stars { color:var(--oro); font-size:1rem; letter-spacing:2px; margin-bottom:14px; }
+  .review-text {
+    font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-style:italic;
+    color:var(--crema); line-height:1.7; margin-bottom:20px;
+  }
+  .review-author {
+    display:flex; align-items:center; gap:12px;
+  }
+  .review-avatar {
+    width:42px; height:42px; border-radius:50%;
+    background: var(--rosso); display:flex; align-items:center; justify-content:center;
+    font-family:'Playfair Display',serif; font-weight:700; color:var(--oro);
+    font-size:1rem;
+  }
+  .review-name { font-weight:600; font-size:0.85rem; color:var(--crema); }
+  .review-date { font-size:0.72rem; color:rgba(245,237,214,0.5); }
+ 
+  /* ─── MAP ─── */
+  #location { background:var(--crema); }
+  .location-grid {
+    display:grid; grid-template-columns:1fr 1.4fr; gap:60px; align-items:start;
+  }
+  .location-info .section-title { color:var(--text-dark); }
+  .location-info .section-label { justify-content:flex-start; }
+  .location-info .section-label::before { display:none; }
+  .info-block {
+    display:flex; gap:16px; margin-bottom:24px; align-items:flex-start;
+  }
+  .info-icon {
+    width:44px; height:44px; background:var(--rosso); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.1rem; flex-shrink:0;
+  }
+  .info-text h4 {
+    font-weight:600; font-size:0.82rem; letter-spacing:2px;
+    text-transform:uppercase; color:var(--rosso); margin-bottom:4px;
+  }
+  .info-text p { font-size:0.9rem; color:var(--text-mid); line-height:1.6; }
+  .info-text a { color:var(--rosso); text-decoration:none; }
+  .map-frame {
+    border-radius:4px; overflow:hidden;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+    border:4px solid white;
+  }
+  .map-frame iframe { display:block; }
+  .btn-directions {
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--verde); color:white; text-decoration:none;
+    padding:14px 28px; font-size:0.78rem; letter-spacing:2px;
+    text-transform:uppercase; font-weight:600; border-radius:2px;
+    margin-top:24px; transition:background 0.3s;
+  }
+  .btn-directions:hover { background:var(--rosso); }
+ 
+  /* ─── RESERVATION ─── */
+  #reservation {
+    background: var(--nero);
+    position:relative;
+  }
+  #reservation::before {
+    content:''; position:absolute; inset:0;
+    background: linear-gradient(135deg, rgba(139,26,26,0.3) 0%, transparent 60%);
+  }
+  .reservation-inner {
+    display:grid; grid-template-columns:1fr 1.5fr; gap:80px; align-items:center;
+    position:relative;
+  }
+  .reservation-left .section-title { color:var(--crema); }
+  .reservation-left .section-label { color:var(--oro); justify-content:flex-start; }
+  .reservation-left .section-label::before { display:none; }
+  .reservation-left p {
+    font-family:'Cormorant Garamond',serif; font-size:1.15rem;
+    color:rgba(245,237,214,0.7); line-height:1.8; margin-bottom:32px; font-style:italic;
+  }
+  .contact-quick {
+    display:flex; flex-direction:column; gap:14px;
+  }
+  .contact-item {
+    display:flex; align-items:center; gap:14px;
+    color:rgba(245,237,214,0.8); font-size:0.88rem;
+    text-decoration:none; transition:color 0.3s;
+  }
+  .contact-item:hover { color:var(--oro); }
+  .contact-item .ci-icon {
+    width:38px; height:38px; border:1px solid rgba(201,168,76,0.3);
+    border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:1rem;
+  }
+  .form-box {
+    background:rgba(255,255,255,0.06); border:1px solid rgba(201,168,76,0.2);
+    padding:48px; border-radius:4px;
+  }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+  .form-group { margin-bottom:0; }
+  .form-group label {
+    display:block; font-size:0.68rem; letter-spacing:3px; text-transform:uppercase;
+    color:var(--oro); margin-bottom:8px; font-weight:500;
+  }
+  .form-group input, .form-group select {
+    width:100%; padding:14px 16px;
+    background:rgba(255,255,255,0.07); border:1px solid rgba(201,168,76,0.2);
+    border-radius:2px; color:var(--crema); font-family:'Montserrat',sans-serif;
+    font-size:0.88rem; outline:none; transition:border 0.3s;
+  }
+  .form-group input:focus, .form-group select:focus {
+    border-color:var(--oro);
+  }
+  .form-group select option { background:var(--nero); color:var(--crema); }
+  .form-group-full { margin-bottom:16px; }
+  .form-btns { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:28px; }
+  .btn-wa {
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    background:#25D366; color:white; border:none; cursor:pointer;
+    padding:16px; font-family:'Montserrat',sans-serif;
+    font-size:0.75rem; letter-spacing:2px; text-transform:uppercase;
+    font-weight:600; border-radius:2px; transition:background 0.3s;
+    text-decoration:none;
+  }
+  .btn-wa:hover { background:#128C7E; }
+  .btn-submit {
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    background:var(--rosso); color:var(--crema); border:none; cursor:pointer;
+    padding:16px; font-family:'Montserrat',sans-serif;
+    font-size:0.75rem; letter-spacing:2px; text-transform:uppercase;
+    font-weight:600; border-radius:2px; transition:background 0.3s;
+  }
+  .btn-submit:hover { background:var(--rosso-light); }
+ 
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--nero); border-top:1px solid rgba(201,168,76,0.15);
+    padding:60px 0 30px;
+  }
+  .footer-grid {
+    display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:50px;
+    padding-bottom:48px; border-bottom:1px solid rgba(255,255,255,0.07);
+    margin-bottom:30px;
+  }
+  .footer-logo {
+    font-family:'Playfair Display',serif; font-size:2rem;
+    color:var(--crema); font-weight:700; margin-bottom:8px;
+  }
+  .footer-logo span {
+    display:block; font-size:0.6rem; letter-spacing:5px;
+    font-family:'Montserrat',sans-serif; color:var(--oro);
+    text-transform:uppercase; font-weight:300;
+  }
+  .footer-tagline {
+    font-family:'Cormorant Garamond',serif; font-style:italic;
+    color:rgba(245,237,214,0.5); font-size:1rem; margin:12px 0 20px;
+  }
+  .social-links { display:flex; gap:10px; }
+  .social-link {
+    width:38px; height:38px; border:1px solid rgba(201,168,76,0.3);
+    border-radius:50%; display:flex; align-items:center; justify-content:center;
+    text-decoration:none; font-size:0.9rem; transition:all 0.3s;
+    color:var(--crema);
+  }
+  .social-link:hover { background:var(--rosso); border-color:var(--rosso); }
+  footer h4 {
+    font-size:0.7rem; letter-spacing:4px; text-transform:uppercase;
+    color:var(--oro); margin-bottom:20px; font-weight:600;
+  }
+  footer ul { list-style:none; }
+  footer ul li { margin-bottom:10px; }
+  footer ul a {
+    color:rgba(245,237,214,0.55); text-decoration:none; font-size:0.85rem;
+    transition:color 0.3s;
+  }
+  footer ul a:hover { color:var(--oro); }
+  .footer-bottom {
+    display:flex; justify-content:space-between; align-items:center;
+    color:rgba(245,237,214,0.3); font-size:0.75rem;
+  }
+  .flag-footer { display:flex; gap:4px; align-items:center; }
+  .flag-footer span { display:inline-block; width:10px; height:14px; border-radius:1px; }
+ 
+  /* ─── FLOATING BUTTONS ─── */
+  .floating-wa {
+    position:fixed; bottom:90px; right:24px; z-index:900;
+    width:54px; height:54px; border-radius:50%;
+    background:#25D366; color:white; font-size:1.6rem;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+    text-decoration:none; transition: transform 0.3s;
+    animation: pulse-wa 2.5s ease-in-out infinite;
+  }
+  .floating-wa:hover { transform:scale(1.1); }
+  @keyframes pulse-wa {
+    0%,100% { box-shadow:0 6px 24px rgba(37,211,102,0.4); }
+    50% { box-shadow:0 6px 40px rgba(37,211,102,0.7), 0 0 0 8px rgba(37,211,102,0.1); }
+  }
+  .floating-call {
+    position:fixed; bottom:24px; right:24px; z-index:900;
+    width:54px; height:54px; border-radius:50%;
+    background:var(--rosso); color:white; font-size:1.3rem;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 6px 24px var(--shadow-warm);
+    text-decoration:none; transition:transform 0.3s;
+  }
+  .floating-call:hover { transform:scale(1.1); }
+ 
+  /* ─── REVEAL ANIMATIONS ─── */
+  .reveal {
+    opacity:0; transform:translateY(30px); transition:all 0.7s ease;
+  }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+ 
+  /* ─── RESPONSIVE ─── */
+  @media(max-width:1024px) {
+    .why-grid { grid-template-columns:repeat(2,1fr); }
+    .menu-panel.active { grid-template-columns:repeat(2,1fr); }
+    .footer-grid { grid-template-columns:1fr 1fr; gap:36px; }
+  }
+  @media(max-width:768px) {
+    nav { padding:14px 5%; }
+    .nav-links { display:none; }
+    .hamburger { display:flex; }
+    .about-grid { grid-template-columns:1fr; gap:50px; }
+    .about-img-wrap { order:-1; }
+    .about-pillars { grid-template-columns:1fr; }
+    .reviews-grid { grid-template-columns:1fr; }
+    .location-grid { grid-template-columns:1fr; }
+    .reservation-inner { grid-template-columns:1fr; gap:40px; }
+    .form-row { grid-template-columns:1fr; }
+    .form-btns { grid-template-columns:1fr; }
+    .footer-grid { grid-template-columns:1fr; }
+    .footer-bottom { flex-direction:column; gap:12px; text-align:center; }
+    .menu-panel.active { grid-template-columns:1fr; }
+    .why-grid { grid-template-columns:1fr 1fr; }
+  }
+  @media(max-width:480px) {
+    section { padding:70px 0; }
+    .why-grid { grid-template-columns:1fr; }
+    .form-box { padding:28px 20px; }
+  }
+</style>
+</head>
+<body>
+ 
+<!-- FLOATING BUTTONS -->
+<a href="https://wa.me/221777153403" target="_blank" class="floating-wa" title="WhatsApp">💬</a>
+<a href="tel:+221777153403" class="floating-call" title="Appeler">📞</a>
+ 
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-menu" onclick="closeMobile()">✕</button>
+  <a href="#about" onclick="closeMobile()">Notre Histoire</a>
+  <a href="#menu" onclick="closeMobile()">Menu</a>
+  <a href="#reviews" onclick="closeMobile()">Avis</a>
+  <a href="#location" onclick="closeMobile()">Localisation</a>
+  <a href="#reservation" onclick="closeMobile()">Réservation</a>
+</div>
+ 
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    La Dolce Vita
+    <span>Ristorante Italiano · Dakar</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">Notre Histoire</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Avis</a></li>
+    <li><a href="#location">Localisation</a></li>
+    <li><a href="#reservation" class="nav-cta">Réserver</a></li>
+  </ul>
+  <button class="hamburger" onclick="openMobile()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+ 
+<!-- HERO -->
+<section id="hero">
+  <div class="flag-strip"></div>
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ Ristorante Italiano Autentico · Dakar ✦</p>
+    <h1 class="hero-title">
+      La Dolce<br><em>Vita</em>
+    </h1>
+    <p class="hero-subtitle">
+      Découvrez le vrai goût de l'Italie à Dakar <span class="flag">🇮🇹</span><br>
+      Pizzas, pâtes &amp; desserts — faits avec passion
+    </p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">Voir le Menu</a>
+      <a href="#reservation" class="btn-secondary">Réserver une Table</a>
+    </div>
+  </div>
+  <div class="hero-rating">
+    <span class="stars-gold">★★★★½</span>
+    <span>4.5/5 · 105 avis Google</span>
+  </div>
+  <div class="hero-scroll"></div>
+</section>
+ 
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <img
+          src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80"
+          alt="Ambiance La Dolce Vita" class="about-img-main">
+        <div class="about-img-badge">
+          <strong>⭐ 4.5</strong>
+          <span>sur 105<br>avis</span>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <p class="section-label">Notre Histoire</p>
+        <h2 class="section-title">L'Italie au<br>cœur de Dakar</h2>
+        <div class="ornament">— ✦ —</div>
+        <p>
+          Née d'une passion pour la cuisine italienne authentique, La Dolce Vita vous invite à un voyage gastronomique entre Rome, Naples et votre palais. Chaque plat est une ode aux traditions culinaires de la Botte.
+        </p>
+        <p>
+          Nos pizzas sont préparées avec une pâte à levitation lente de 48h, garnies des meilleurs ingrédients, et cuites au feu de bois pour un résultat napolitain parfait. Parce que la vraie cuisine italienne, ça ne s'improvise pas.
+        </p>
+        <div class="about-pillars">
+          <div class="pillar">
+            <div class="pillar-icon">🍕</div>
+            <h4>Cuisine Authentique</h4>
+            <p>Recettes originales italiennes, ingrédients sélectionnés avec soin</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🍽️</div>
+            <h4>Portions Généreuses</h4>
+            <p>Des assiettes copieuses pour une expérience gourmande complète</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">💰</div>
+            <h4>Prix Accessibles</h4>
+            <p>Excellent rapport qualité-prix pour tous les budgets</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🤝</div>
+            <h4>Accueil Chaleureux</h4>
+            <p>Une équipe passionnée à votre service, comme en famille</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- WHY US -->
+<section id="why">
+  <div class="container">
+    <div class="why-header reveal">
+      <p class="section-label">Pourquoi Nous Choisir</p>
+      <h2 class="section-title" style="color:var(--crema)">Ce qui nous rend<br><em style="color:var(--oro);font-style:italic;font-family:'Playfair Display',serif">différents</em></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <span class="why-icon">⭐</span>
+        <h3>4.5/5 sur 100+ Avis</h3>
+        <p>Nos clients parlent mieux que nous. Une réputation construite sur chaque pizza sortie du four.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">🏆</span>
+        <h3>Meilleures Pizzas de Dakar</h3>
+        <p>Élue parmi les meilleures adresses italiennes de la capitale sénégalaise par nos fidèles clients.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">💰</span>
+        <h3>Prix Très Accessibles</h3>
+        <p>L'Italie à Dakar sans se ruiner. Qualité premium, tarifs populaires pour tous.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">🕛</span>
+        <h3>Ouvert Tous les Jours</h3>
+        <p>7 jours sur 7 jusqu'à minuit. Repas sur place ou à emporter selon votre humeur.</p>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- MENU -->
+<section id="menu">
+  <div class="container">
+    <div class="menu-header reveal">
+      <p class="section-label">Notre Carte</p>
+      <h2 class="section-title">Nos Spécialités<br><em style="font-family:'Playfair Display',serif;font-style:italic;color:var(--rosso)">Italiennes</em></h2>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--text-mid);font-style:italic;margin-top:10px">
+        Chaque plat est préparé à la commande avec amour et savoir-faire
+      </p>
+    </div>
+ 
+    <div class="menu-tabs" style="display:flex">
+      <button class="tab-btn active" onclick="switchTab('pizzas', this)">🍕 Pizzas</button>
+      <button class="tab-btn" onclick="switchTab('pasta', this)">🍝 Pâtes</button>
+      <button class="tab-btn" onclick="switchTab('desserts', this)">🍨 Desserts</button>
+    </div>
+ 
+    <div id="tab-pizzas" class="menu-panel active">
+      <div class="dish-card reveal">
+        <div class="dish-img-wrap">
+          <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?w=500&q=80" alt="Pizza Pepperoni" class="dish-img">
+        </div>
+        <div class="dish-body">
+          <div class="dish-name">Pizza Pepperoni</div>
+          <p class="dish-desc">Sauce tomate maison, mozzarella di bufala, pepperoni généreusement garni, origan frais</p>
+          <div class="dish-footer">
+            <span class="dish-price">3 500 FCFA</span>
+            <a href="https://wa.me/221777153403?text=Bonjour, je souhaite commander une Pizza Pepperoni" target="_blank" class="btn-order">Commander</a>
+          </div>
+        </div>
+      </div>
+      <div class="dish-card reveal">
+        <div class="dish-img-wrap">
+          <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=500&q=80" alt="Pizza Napolitaine" class="dish-img">
+        </div>
+        <div class="dish-body">
+          <div class="dish-name">Pizza Napolitaine</div>
+          <p class="dish-desc">La reine de Naples — sauce San Marzano, mozzarella fraîche, basilic, filet d'huile d'olive</p>
+          <div class="dish-footer">
+            <span class="dish-price">3 200 FCFA</span>
+            <a href="https://wa.me/221777153403?text=Bonjour, je souhaite commander une Pizza Napolitaine" target="_blank" class="btn-order">Commander</a>
+          </div>
+        </div>
+      </div>
+      <div class="dish-card reveal">
+        <div class="dish-img-wrap">
+          <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500&q=80" alt="Pizza Quattro Formaggi" class="dish-img">
+        </div>
+        <div class="dish-body">
+          <div class="dish-name">Quattro Formaggi</div>
+          <p class="dish-desc">Mozzarella, gorgonzola, parmesan, ricotta — pour les amoureux des fromages italiens</p>
+          <div class="dish-footer">
+            <span class="dish-price">4 000 FCFA</span>
+            <a href="https://wa.me/221777153403?text=Bonjour, je souhaite commander une Pizza Quattro Formaggi" target="_blank" class="btn-order">Commander</a>
+          </div>
+        </div>
+      </div>
+    </div>
+ 
+    <div id="tab-pasta" class="menu-panel">
+      <div class="dish-card reveal">
+        <div class="dish-img-wrap">
+          <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=500&q=80" alt="Chicken Parmesan" class="dish-img">
+        </div>
+        <div class="dish-body">
+          <div class="dish-name">Chicken Parmesan</div>
+          <p class="dish-desc">Pâtes al dente, poulet pané croustillant, sauce marinara, parmesan gratinée</p>
+          <div class="dish-footer">
+            <span class="dish-price">4 500 FCFA</span>
+            <a href="https://wa.me/221777153403?text=Bonjour, je souhaite commander un Chicken Parmesan" target="_blank" class="btn-order">Commander</a>
+          </div>
+        </div>
+      </div>
+      <div class="dish-card reveal">
+        <div class="dish-img-wrap">
+          <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=500&q=80" alt="Bolognaise" class="dish-img">
+        </div>
+        <div class="dish-body">
+          <div class="dish-name">Tagliatelle Bolognaise</div>
+          <p class="dish-desc">Sauce bolognaise mijotée 4 heures, tagliatelles fraîches maison, parmesan affiné</p>
+          <div class="dish-footer">
+            <span class="dish-price">3 800 FCFA</span>
+            <a href="https://wa.me/221777153403?text=Bonjour, je souhaite commander des Tagliatelle Bolognaise" target="_blank" class="btn-order">Commander</a>
+          </div>
+        </div>
+      </div>
+      <div class="dish-card reveal">
+        <div class="dish-img-wrap">
+          <img src="https://images.unsplash.com/photo-1612874742237-6526221588e3?w=500&q=80" alt="Carbonara" class="dish-img">
+        </div>
+        <div class="dish-body">
+          <div class="dish-name">Spaghetti Carbonara</div>
+          <p class="dish-desc">La recette romaine originale — guanciale, œuf, pecorino, poivre noir. C'est tout.</p>
+          <div class="dish-footer">
+            <span class="dish-price">3 600 FCFA</span>
+            <a href="https://wa.me/221777153403?text=Bonjour, je souhaite commander des Spaghetti Carbonara" target="_blank" class="btn-order">Commander</a>
+          </div>
+        </div>
+      </div>
+    </div>
+ 
+    <div id="tab-desserts" class="menu-panel">
+      <div class="dish-card reveal">
+        <div class="dish-img-wrap">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80" alt="Glace Oreo" class="dish-img">
+        </div>
+        <div class="dish-body">
+          <div class="dish-name">Glace Oreo</div>
+          <p class="dish-desc">Crème glacée vanille maison, éclats d'Oreo croquants, sauce chocolat noir</p>
+          <div class="dish-footer">
+            <span class="dish-price">1 800 FCFA</span>
+            <a href="https://wa.me/221777153403?text=Bonjour, je souhaite commander une Glace Oreo" target="_blank" class="btn-order">Commander</a>
+          </div>
+        </div>
+      </div>
+      <div class="dish-card reveal">
+        <div class="dish-img-wrap">
+          <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500&q=80" alt="Tiramisu" class="dish-img">
+        </div>
+        <div class="dish-body">
+          <div class="dish-name">Tiramisu Classique</div>
+          <p class="dish-desc">La recette vénitienne authentique — mascarpone, espresso, savoiardi, cacao amer</p>
+          <div class="dish-footer">
+            <span class="dish-price">2 200 FCFA</span>
+            <a href="https://wa.me/221777153403?text=Bonjour, je souhaite commander un Tiramisu" target="_blank" class="btn-order">Commander</a>
+          </div>
+        </div>
+      </div>
+      <div class="dish-card reveal">
+        <div class="dish-img-wrap">
+          <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500&q=80" alt="Panna Cotta" class="dish-img">
+        </div>
+        <div class="dish-body">
+          <div class="dish-name">Panna Cotta Fruits Rouges</div>
+          <p class="dish-desc">Crème cuite soyeuse, coulis de fruits rouges frais, menthe fraîche</p>
+          <div class="dish-footer">
+            <span class="dish-price">2 000 FCFA</span>
+            <a href="https://wa.me/221777153403?text=Bonjour, je souhaite commander une Panna Cotta" target="_blank" class="btn-order">Commander</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <div class="reviews-header reveal">
+      <p class="section-label">Témoignages</p>
+      <h2 class="section-title">Ce que disent<br>nos clients</h2>
+      <div class="reviews-avg">
+        <div class="avg-score">4.5</div>
+        <div class="avg-info">
+          <div class="avg-stars">★★★★½</div>
+          <div class="avg-count">105 avis vérifiés</div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Best pizza I've ever had in Dakar!!! The crust is perfect, the toppings are generous and the sauce is absolutely delicious. Will be coming back every week!"</p>
+        <div class="review-author">
+          <div class="review-avatar">A</div>
+          <div>
+            <div class="review-name">Amara Diallo</div>
+            <div class="review-date">Il y a 2 semaines</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Portions généreuses, prix très correct. Un vrai rapport qualité-prix qu'on ne trouve plus nulle part à Dakar. Le service est rapide et souriant."</p>
+        <div class="review-author">
+          <div class="review-avatar">F</div>
+          <div>
+            <div class="review-name">Fatou Mbaye</div>
+            <div class="review-date">Il y a 1 mois</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Excellentes pizzas napolitaines, accueil chaleureux. On se croirait vraiment à Naples. La pâte est légère et croustillante, les ingrédients de qualité."</p>
+        <div class="review-author">
+          <div class="review-avatar">M</div>
+          <div>
+            <div class="review-name">Mohamed Touré</div>
+            <div class="review-date">Il y a 3 semaines</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- LOCATION -->
+<section id="location">
+  <div class="container">
+    <div class="location-grid">
+      <div class="reveal">
+        <p class="section-label">Nous Trouver</p>
+        <h2 class="section-title" style="color:var(--text-dark)">Venez nous<br>rendre visite</h2>
+        <div class="ornament" style="text-align:left;margin-left:0">— ✦</div>
+        <div class="info-block">
+          <div class="info-icon">📍</div>
+          <div class="info-text">
+            <h4>Adresse</h4>
+            <p>Route de l'Aéroport, à côté du siège Malik Gackou<br>Dakar 11500, Sénégal</p>
+          </div>
+        </div>
+        <div class="info-block">
+          <div class="info-icon">📞</div>
+          <div class="info-text">
+            <h4>Téléphone</h4>
+            <p><a href="tel:+221777153403">77 715 34 03</a></p>
+          </div>
+        </div>
+        <div class="info-block">
+          <div class="info-icon">🕛</div>
+          <div class="info-text">
+            <h4>Horaires</h4>
+            <p>Ouvert 7j/7 · Jusqu'à 00h00<br>
+              <span style="color:var(--verde);font-weight:600;font-size:0.82rem">● Ouvert maintenant</span>
+            </p>
+          </div>
+        </div>
+        <div class="info-block">
+          <div class="info-icon">🍽️</div>
+          <div class="info-text">
+            <h4>Services</h4>
+            <p>Repas sur place · Vente à emporter</p>
+          </div>
+        </div>
+        <a href="https://maps.google.com/?q=Route+de+l'Aéroport,+Dakar,+Sénégal" target="_blank" class="btn-directions">
+          🗺️ Obtenir l'Itinéraire
+        </a>
+      </div>
+      <div class="map-frame reveal">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15443.64!2d-17.4849!3d14.7374!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xec172f5b3c0a301%3A0x88e0a2f0e3a4d6c1!2sRoute+de+l'A%C3%A9roport%2C+Dakar!5e0!3m2!1sfr!2ssn!4v1700000000000"
+          width="100%" height="420"
+          style="border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- RESERVATION -->
+<section id="reservation">
+  <div class="container">
+    <div class="reservation-inner">
+      <div class="reveal">
+        <p class="section-label">Réservation</p>
+        <h2 class="section-title" style="color:var(--crema)">Réservez<br>votre table</h2>
+        <p>
+          Assurez-vous une place pour une soirée inoubliable. Notre équipe vous accueillera avec le sourire et la chaleur italienne.
+        </p>
+        <div class="contact-quick">
+          <a href="tel:+221777153403" class="contact-item">
+            <span class="ci-icon">📞</span>
+            77 715 34 03
+          </a>
+          <a href="https://wa.me/221777153403" target="_blank" class="contact-item">
+            <span class="ci-icon">💬</span>
+            WhatsApp — Réponse rapide
+          </a>
+          <div class="contact-item">
+            <span class="ci-icon">🕛</span>
+            Tous les jours jusqu'à 00h00
+          </div>
+        </div>
+      </div>
+      <div class="form-box reveal">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Votre Nom</label>
+            <input type="text" id="res-name" placeholder="Ex : Aminata Diop">
+          </div>
+          <div class="form-group">
+            <label>Téléphone</label>
+            <input type="tel" id="res-phone" placeholder="77 XXX XX XX">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre de Personnes</label>
+            <select id="res-guests">
+              <option value="1">1 personne</option>
+              <option value="2" selected>2 personnes</option>
+              <option value="3">3 personnes</option>
+              <option value="4">4 personnes</option>
+              <option value="5">5 personnes</option>
+              <option value="6+">6+ personnes</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="res-date">
+          </div>
+        </div>
+        <div class="form-group-full">
+          <div class="form-group">
+            <label>Heure Souhaitée</label>
+            <select id="res-time">
+              <option>12h00</option><option>12h30</option>
+              <option>13h00</option><option>13h30</option>
+              <option>19h00</option><option>19h30</option>
+              <option>20h00</option><option>20h30</option>
+              <option>21h00</option><option>21h30</option>
+              <option>22h00</option><option>22h30</option>
+              <option>23h00</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-btns">
+          <a id="wa-reserve" href="#" target="_blank" class="btn-wa" onclick="buildWA(event)">
+            💬 Via WhatsApp
+          </a>
+          <button class="btn-submit" onclick="confirmBooking()">
+            ✉️ Confirmer
+          </button>
+        </div>
+        <p id="confirm-msg" style="display:none;margin-top:16px;color:var(--oro);font-size:0.82rem;text-align:center;">
+          ✅ Demande envoyée ! Nous vous contactons rapidement.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          La Dolce Vita
+          <span>Ristorante Italiano</span>
+        </div>
+        <p class="footer-tagline">L'Italie dans chaque bouchée.</p>
+        <div class="social-links">
+          <a href="https://wa.me/221777153403" target="_blank" class="social-link" title="WhatsApp">💬</a>
+          <a href="https://instagram.com" target="_blank" class="social-link" title="Instagram">📸</a>
+          <a href="tel:+221777153403" class="social-link" title="Appeler">📞</a>
+        </div>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#about">Notre Histoire</a></li>
+          <li><a href="#menu">Notre Menu</a></li>
+          <li><a href="#reviews">Avis Clients</a></li>
+          <li><a href="#location">Localisation</a></li>
+          <li><a href="#reservation">Réservation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Notre Menu</h4>
+        <ul>
+          <li><a href="#menu">🍕 Pizzas</a></li>
+          <li><a href="#menu">🍝 Pâtes</a></li>
+          <li><a href="#menu">🍨 Desserts</a></li>
+          <li><a href="https://wa.me/221777153403" target="_blank">📦 Commande à emporter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+221777153403">📞 77 715 34 03</a></li>
+          <li><a href="#">📍 Route de l'Aéroport, Dakar</a></li>
+          <li><a href="#">🕛 Ouvert jusqu'à 00h00</a></li>
+          <li><a href="https://wa.me/221777153403" target="_blank">💬 WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 La Dolce Vita · Restaurant Italien à Dakar · Tous droits réservés</span>
+      <div class="flag-footer">
+        <span style="background:var(--verde)"></span>
+        <span style="background:#fff"></span>
+        <span style="background:var(--rosso)"></span>
+        <span style="margin-left:6px;color:rgba(245,237,214,0.4)">Made with ❤️ & 🍕</span>
+      </div>
+    </div>
+  </div>
+</footer>
+ 
+<script>
+  // NAV SCROLL
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  });
+ 
+  // MOBILE MENU
+  function openMobile() { document.getElementById('mobileMenu').classList.add('open'); }
+  function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+ 
+  // TABS
+  function switchTab(id, btn) {
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+ 
+  // REVEAL ON SCROLL
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+ 
+  // SET MIN DATE FOR RESERVATION
+  const dateInput = document.getElementById('res-date');
+  if(dateInput) {
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+    dateInput.value = today;
+  }
+ 
+  // WHATSAPP RESERVATION
+  function buildWA(e) {
+    e.preventDefault();
+    const name = document.getElementById('res-name').value || 'Client';
+    const phone = document.getElementById('res-phone').value || '';
+    const guests = document.getElementById('res-guests').value;
+    const date = document.getElementById('res-date').value;
+    const time = document.getElementById('res-time').value;
+    const msg = `Bonjour La Dolce Vita ! 🍕\n\nJe souhaite réserver une table :\n👤 Nom : ${name}\n📞 Tél : ${phone}\n👥 Personnes : ${guests}\n📅 Date : ${date}\n🕐 Heure : ${time}\n\nMerci !`;
+    window.open('https://wa.me/221777153403?text=' + encodeURIComponent(msg), '_blank');
+  }
+ 
+  function confirmBooking() {
+    const name = document.getElementById('res-name').value;
+    if(!name) { alert('Veuillez entrer votre nom'); return; }
+    document.getElementById('confirm-msg').style.display = 'block';
+    setTimeout(() => { document.getElementById('confirm-msg').style.display = 'none'; }, 5000);
+  }
+</script>
+</body>
+</html>
